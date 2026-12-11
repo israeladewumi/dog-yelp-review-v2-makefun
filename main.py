@@ -72,11 +72,10 @@ def main():
     line = LINE
     check_line(line)
 
-    # ENTRY_OUT lets local mock runs write to a temporary path; the
-    # grader reads the default /output/entry.txt. The line is written
-    # exactly, with no trailing newline, so the bytes the judge reads
-    # are the 172 characters pinned above.
-    out_path = os.environ.get("ENTRY_OUT", "/output/entry.txt")
+    # The grader reads /output/entry.txt. The line is written exactly,
+    # with no trailing newline, so the bytes the judge reads are the
+    # 172 characters pinned above.
+    out_path = "/output/entry.txt"
     parent_dir = os.path.dirname(out_path)
     if parent_dir:
         os.makedirs(parent_dir, exist_ok=True)
